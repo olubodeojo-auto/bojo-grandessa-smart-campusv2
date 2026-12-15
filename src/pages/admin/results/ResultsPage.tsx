@@ -2157,16 +2157,16 @@ export default function ResultsPage({ embedded = false }: { embedded?: boolean }
                   }}
                 />
                 <Button type="button" variant="secondary" onClick={() => void loadData()} disabled={loading}>Refresh</Button>
-                <label style={{ display: "grid", gap: 4, color: "#334155", fontSize: 12, fontWeight: 700 }}>
-                  Import type
-                  <select value={importReportKind} onChange={(event) => setImportReportKind(event.target.value as ImportReportKindSelection)} style={{ padding: "8px 10px", borderRadius: 10, border: "1px solid #cbd5e1", background: "#fff" }}>
-                    <option value="Auto-detect">Auto-detect</option>
-                    <option value="Midterm / Continuous Assessment">Midterm / Continuous Assessment</option>
-                    <option value="End-of-Term / Year Report Card">End-of-Term / Year Report Card</option>
-                  </select>
-                </label>
               </>
             ) : null}
+            <label style={{ display: "grid", gap: 4, color: "#334155", fontSize: 12, fontWeight: 700 }}>
+              Import type
+              <select value={importReportKind} onChange={(event) => setImportReportKind(event.target.value as ImportReportKindSelection)} style={{ padding: "8px 10px", borderRadius: 10, border: "1px solid #cbd5e1", background: "#fff" }}>
+                <option value="Auto-detect">Auto-detect</option>
+                <option value="Midterm / Continuous Assessment">Midterm / Continuous Assessment</option>
+                <option value="End-of-Term / Year Report Card">End-of-Term / Year Report Card</option>
+              </select>
+            </label>
             <label style={{ display: "inline-flex" }}>
               <input type="file" accept=".xlsx,.xls,.csv" onChange={(event) => void handleImportFile(event)} hidden />
               <span style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "10px 16px", borderRadius: 12, background: "#e2e8f0", color: "#0f172a", fontWeight: 700, cursor: "pointer" }}>
