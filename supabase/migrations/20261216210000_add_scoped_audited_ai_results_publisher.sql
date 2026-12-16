@@ -68,7 +68,7 @@ CREATE OR REPLACE FUNCTION private.grandessa_ai_job_context()
  LANGUAGE plpgsql
  STABLE SECURITY DEFINER
  SET search_path TO 'pg_catalog', 'private'
-AS $function$
+AS $function$;
 declare
   job_setting text;
   job_uuid uuid;
@@ -95,7 +95,7 @@ begin
       and j.approval_ref = 'user_instruction_2026-12-16_publish_remaining_results'
   );
 end;
-$function$
+$function$;
 
 
 revoke all on function private.grandessa_ai_job_context() from public, anon, authenticated, service_role;
@@ -106,7 +106,7 @@ CREATE OR REPLACE FUNCTION public.is_assignment_admin()
  LANGUAGE sql
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
-AS $function$
+AS $function$;
   select exists (
     select 1
     from public.user_roles ur
@@ -119,7 +119,7 @@ AS $function$
         'super_admin', 'school_admin', 'administrator', 'admin', 'proprietress'
       )
   ) or private.grandessa_ai_job_context();
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION private.stamp_grandessa_ai_result_context()
@@ -127,7 +127,7 @@ CREATE OR REPLACE FUNCTION private.stamp_grandessa_ai_result_context()
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO 'public', 'private', 'pg_temp'
-AS $function$
+AS $function$;
 declare
   job_uuid uuid;
 begin
@@ -145,7 +145,7 @@ begin
   end if;
   return new;
 end;
-$function$
+$function$;
 
 
 revoke all on function private.stamp_grandessa_ai_result_context() from public, anon, authenticated, service_role;
@@ -161,7 +161,7 @@ CREATE OR REPLACE FUNCTION public.audit_result_changes()
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO 'public', 'private', 'pg_temp'
-AS $function$
+AS $function$;
 declare
   service_actor text;
   operation_job_id uuid;
@@ -190,14 +190,14 @@ begin
   end if;
   return new;
 end;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION private.import_publish_grandessa_pupil_v1(target_job_id uuid, pupil_data jsonb)
  RETURNS jsonb
  LANGUAGE plpgsql
  SET search_path TO 'public', 'private', 'pg_temp'
-AS $function$
+AS $function$;
 declare
   v_admission text := pupil_data->>0;
   v_student_id uuid := (pupil_data->>1)::uuid;
@@ -510,7 +510,7 @@ begin
     'status','Published and verified with existing mark differences reported'
   );
 end;
-$function$
+$function$;
 
 
 revoke all on function private.import_publish_grandessa_pupil_v1(uuid,jsonb) from public, anon, authenticated, service_role;
