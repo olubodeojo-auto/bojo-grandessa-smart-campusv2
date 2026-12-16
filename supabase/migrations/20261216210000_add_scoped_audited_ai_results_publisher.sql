@@ -68,7 +68,7 @@ CREATE OR REPLACE FUNCTION private.grandessa_ai_job_context()
  LANGUAGE plpgsql
  STABLE SECURITY DEFINER
  SET search_path TO 'pg_catalog', 'private'
-AS $function$;
+AS $function$
 declare
   job_setting text;
   job_uuid uuid;
@@ -106,7 +106,7 @@ CREATE OR REPLACE FUNCTION public.is_assignment_admin()
  LANGUAGE sql
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
-AS $function$;
+AS $function$
   select exists (
     select 1
     from public.user_roles ur
@@ -127,7 +127,7 @@ CREATE OR REPLACE FUNCTION private.stamp_grandessa_ai_result_context()
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO 'public', 'private', 'pg_temp'
-AS $function$;
+AS $function$
 declare
   job_uuid uuid;
 begin
@@ -161,7 +161,7 @@ CREATE OR REPLACE FUNCTION public.audit_result_changes()
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO 'public', 'private', 'pg_temp'
-AS $function$;
+AS $function$
 declare
   service_actor text;
   operation_job_id uuid;
@@ -197,7 +197,7 @@ CREATE OR REPLACE FUNCTION private.import_publish_grandessa_pupil_v1(target_job_
  RETURNS jsonb
  LANGUAGE plpgsql
  SET search_path TO 'public', 'private', 'pg_temp'
-AS $function$;
+AS $function$
 declare
   v_admission text := pupil_data->>0;
   v_student_id uuid := (pupil_data->>1)::uuid;
